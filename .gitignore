@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Secrets: never commit these
+.env
+.env.*
+
+# Data & models (large, regenerable)
+data/
+datasets/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+
+# Experiment tracking
+wandb/
+
+# Obsidian: per-device UI state (vault lives in notes/; ignore any stray root config)
+/.obsidian/
+notes/.obsidian/workspace*.json
+notes/.obsidian/cache
+
+# OS / editor
+.DS_Store
+Thumbs.db
