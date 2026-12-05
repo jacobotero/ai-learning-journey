@@ -27,4 +27,4 @@ Full roadmap: [notes/roadmap.md](notes/roadmap.md). **The main mission is learni
 
 ## Environment
 - Windows 11, RTX 3050 Laptop GPU (4 GB VRAM). Use Colab/Kaggle for anything bigger.
-- Python 3.12 venv at `.venv/`. PyTorch is the main framework.
+- Python 3.13 venv at `.venv/`. PyTorch is the main framework.

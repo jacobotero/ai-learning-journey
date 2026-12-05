@@ -1,0 +1,3 @@
+# Store all text files with LF line endings, in the repo and on disk, on every OS.
+# Prevents "LF will be replaced by CRLF" warnings and breakage when code runs on Linux (Docker, CI, Colab).
+* text=auto eol=lf

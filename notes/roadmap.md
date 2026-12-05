@@ -1,7 +1,7 @@
 # Roadmap: From Zero to a Shipped AI System
 
 **Mission:** learn as much as possible, including common and trending AI tech, and end with resume-worthy projects for AI/ML Engineer roles.
-**Pace:** 10-20 hrs/week, Dec 2026 → graduation (May 2027).
+**Pace:** 10-20 hrs/week. Core plan Dec 2026 → May 2027; summer 2027 = buffer to go deeper before fall 2027 new-grad applications (graduating Dec 2027).
 **Compute:** RTX 3050 laptop (4 GB VRAM) + free Colab/Kaggle GPUs for bigger jobs.
 **How:** I write the code; Claude tutors, reviews, and gives hints.
 
@@ -14,7 +14,7 @@
 | 2: Headline project | mid-Mar – May | Deployed, measured AI system solving a real problem |
 
 ## Phase 0: Foundations
-- [ ] **0.0 Setup:** git + private GitHub repo, Obsidian, Python 3.12 venv, Jupyter, PyTorch with CUDA (`torch.cuda.is_available()` → True)
+- [ ] **0.0 Setup:** git + private GitHub repo, Obsidian, Python 3.13 venv, Jupyter, PyTorch with CUDA (`torch.cuda.is_available()` → True)
 - [ ] **0.1 Math refresh:** derivatives, chain rule, vectors, dot products (3Blue1Brown *Essence of Calculus* / *Essence of Linear Algebra*)
 - [ ] **0.2 Autograd engine:** scalar `Value` class (+, *, pow, tanh/relu) with `backward()`. Tests: gradients match finite differences and PyTorch
 - [ ] **0.3 Tiny NN library:** Neuron → Layer → MLP on my engine. Train on a 2D toy dataset, plot the decision boundary
@@ -22,6 +22,13 @@
 - [ ] **Side quests:** MNIST in TensorFlow/Keras · a CNN · one pandas + scikit-learn exercise
 
 Companion: Karpathy's *Neural Networks: Zero to Hero*. Rule: watch, close the video, rebuild from memory.
+
+## Git & GitHub skills (learned along the way, starting Phase 0.2)
+- [ ] Branch per milestone → open a **pull request** → Claude reviews it (like a real code review) → merge
+- [ ] **Issues** for milestones and bugs; a **Projects** board to track the roadmap
+- [ ] **GitHub Actions:** run pytest automatically on every push (from Phase 0.2, not just Phase 2)
+- [ ] Merge conflicts, rebasing, undoing mistakes (`revert`, `reset`, `reflog`)
+- [ ] Polished READMEs, a profile README, releases/tags when phases ship
 
 ## Phase 1: Mini language model
 Every layer hand-written in PyTorch. No `nn.Transformer` / `nn.MultiheadAttention`.
