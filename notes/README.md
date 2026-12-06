@@ -7,7 +7,7 @@ This is my learning journal for going from zero to a shipped AI system.
 - [[tech-radar]]: tools I've used and how confident I am with each
 
 ## Folders
-- **concepts/**: one note per idea, in my own words. If I can't explain it here, I don't understand it yet.
+- **concepts/**: one note per idea (Claude drafts them; I add an "In my own words" line when I review).
 - **log/**: one entry per session: what I did, what confused me, what clicked.
 - **experiments/**: experiment write-ups (hypothesis → setup → results → takeaways).
 - **resources/**: notes on videos, papers, and articles.

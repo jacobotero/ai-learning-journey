@@ -14,7 +14,7 @@
 | 2: Headline project | mid-Mar – May | Deployed, measured AI system solving a real problem |
 
 ## Phase 0: Foundations
-- [ ] **0.0 Setup:** git + private GitHub repo, Obsidian, Python 3.13 venv, Jupyter, PyTorch with CUDA (`torch.cuda.is_available()` → True)
+- [x] **0.0 Setup:** git + private GitHub repo, Obsidian, Python 3.13 venv, Jupyter, PyTorch with CUDA (`torch.cuda.is_available()` → True)
 - [ ] **0.1 Math refresh:** derivatives, chain rule, vectors, dot products (3Blue1Brown *Essence of Calculus* / *Essence of Linear Algebra*)
 - [ ] **0.2 Autograd engine:** scalar `Value` class (+, *, pow, tanh/relu) with `backward()`. Tests: gradients match finite differences and PyTorch
 - [ ] **0.3 Tiny NN library:** Neuron → Layer → MLP on my engine. Train on a 2D toy dataset, plot the decision boundary

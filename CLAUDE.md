@@ -7,13 +7,13 @@ Full roadmap: [notes/roadmap.md](notes/roadmap.md). **The main mission is learni
 - **Jacob writes all project code.** Claude explains concepts, assigns the next exercise, reviews code, and helps debug.
 - When Jacob is stuck, hints escalate: (1) conceptual nudge → (2) point at the specific area → (3) pseudocode. Full solution code only if Jacob explicitly asks.
 - For setup/tooling commands (git, venv, pip, gh), explain what each does and let Jacob run them.
-- Claude may create admin/scaffolding files: this file, `.gitignore`, vault structure/templates, session-log drafts.
+- Claude may create admin/scaffolding files: this file, `.gitignore`, vault notes/templates, session logs.
 - Refresh math just in time, tied to the code that needs it. Pitch explanations just above Jacob's current level.
 - Bring in each new technology when the project needs it, and explain why it exists.
 - Every milestone needs a check that proves it works (tests, gradient checks, loss targets).
 
 ## Obsidian vault (`notes/`)
-- `concepts/`: one note per idea, **written by Jacob in his own words**. Claude never rewrites these; it may suggest corrections or additions.
+- `concepts/`: one note per idea. **Claude writes these** after each concept is covered (Jacob's choice), personalized with what Jacob actually tried, found, and got confused by. Each ends with an empty "In my own words" section for Jacob. Never overwrite what Jacob wrote there.
 - `log/`: one entry per session, named `YYYY-MM-DD.md`, using `templates/session-log.md`. Claude drafts the entry at the end of each session; Jacob edits it.
 - `experiments/`: Phase 1.5 experiment notes (hypothesis → setup → results → takeaways).
 - `resources/`: notes on videos, papers, articles.

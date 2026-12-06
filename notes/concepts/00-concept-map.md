@@ -8,6 +8,7 @@ Goal: by graduation, no faded links left.
 
 ## Phase 0: How learning works
 - [[Derivatives]] → [[Chain Rule]]
+- [[Floating-Point Precision]]
 - [[Vectors and Dot Products]] → [[Matrix Multiplication]]
 - [[Model Parameters (Weights)]]
 - [[Loss Function]]
