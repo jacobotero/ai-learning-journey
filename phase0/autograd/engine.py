@@ -10,6 +10,8 @@ class Value:
         return f"Value(data={self.data})"
 
     def __add__(self, other):
+        if not isinstance(other, Value):
+            other = Value(other)
         out = Value(self.data + other.data, (self, other), '+')
 
         def _backward():
@@ -20,6 +22,8 @@ class Value:
         return out
 
     def __mul__(self, other):
+        if not isinstance(other, Value):
+            other = Value(other)
         out = Value(self.data * other.data, (self, other), "*")
 
         def _backward():
@@ -52,3 +56,5 @@ L = b * b
 
 L.backward()
 print(x.grad)
+print(Value(2.0) * 3)
+print(Value(2.0) + 3)
