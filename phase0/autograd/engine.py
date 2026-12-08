@@ -33,6 +33,12 @@ class Value:
         out._backward = _backward
         return out
 
+    def __rmul__(self, other):
+        return self * other
+
+    def __radd__(self, other):
+        return self + other
+
     def backward(self):
         topo = []
         visited = set()
@@ -56,5 +62,6 @@ L = b * b
 
 L.backward()
 print(x.grad)
-print(Value(2.0) * 3)
-print(Value(2.0) + 3)
+
+print(3 * Value(2.0))    # should be 6.0
+print(7 + Value(2.0))    # should be 9.0
