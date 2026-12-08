@@ -14,7 +14,7 @@ Goal: by graduation, no faded links left.
 - [[Loss Function]]
 - [[Gradient Descent]] · [[Learning Rate]]
 - [[Backpropagation]]
-- [[Autograd]]
+- [[Autograd]] · [[Computation Graph]]
 - [[Neural Network (MLP)]] · [[Activation Functions]]
 - [[Overfitting and Validation Data]]
 
