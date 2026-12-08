@@ -29,15 +29,26 @@ class Value:
         out._backward = _backward
         return out
 
+    def backward(self):
+        topo = []
+        visited = set()
+
+        def build(node):
+            if node not in visited:
+                visited.add(node)
+                for parent in node._prev:
+                    build(parent)
+                topo.append(node)
+        build(self)
+        self.grad = 1.0
+        for v in reversed(topo):
+            v._backward()  
+
 
 x = Value(2.0)
 a = x * Value(3.0)
 b = a + Value(5.0)
 L = b * b
 
-L.grad = 1.0        # start of the backward pass: dL/dL = 1
-L._backward()
-b._backward()
-a._backward()
-
+L.backward()
 print(x.grad)
