@@ -39,6 +39,13 @@ def compute(a, b):
     e = d.relu()
     f = (e * 0.1).tanh() * b
     return f
+
+def compute2(a, b):
+    c = 3 + a + b
+    d = 15 - c
+    e = c / d - 5
+    f = (e).relu() + c - d + 5 / a
+    return f
     
 
 def test_against_pytorch():
@@ -52,6 +59,21 @@ def test_against_pytorch():
     tout = compute(ta, tb)
     tout.backward()
 
+    assert out.data == pytest.approx(tout.item())
+    assert a.grad == pytest.approx(ta.grad.item())
+    assert b.grad == pytest.approx(tb.grad.item())
+
+def test_against_pytorch_2():
+    a = Value(2.0)
+    b = Value(-3.0)
+    out = compute2(a, b)
+    out.backward()
+    
+    ta = torch.tensor(2.0, dtype=torch.float64, requires_grad=True)   
+    tb = torch.tensor(-3.0, dtype=torch.float64, requires_grad=True)
+    tout = compute2(ta, tb)
+    tout.backward()
+    
     assert out.data == pytest.approx(tout.item())
     assert a.grad == pytest.approx(ta.grad.item())
     assert b.grad == pytest.approx(tb.grad.item())
