@@ -1,6 +1,6 @@
 # Autograd
 
-**Phase 0.2 (in progress)** · Related: [[Backpropagation]] · [[Chain Rule]] · [[Computation Graph]] · [[Gradient Descent]] · [[PyTorch]] · Code: `phase0/autograd/engine.py`
+**Phase 0.2 ✅ (merged in PRs #1 and #2)** · Tests: [[Testing with pytest]] · Related: [[Backpropagation]] · [[Chain Rule]] · [[Computation Graph]] · [[Gradient Descent]] · [[PyTorch]] · Code: `phase0/autograd/engine.py`
 
 ## The one-sentence version
 Autograd = software that **automatically computes the gradient of every number** in a calculation by recording how each number was made (forward) and then applying the [[Chain Rule]] backward. I'm building my own; PyTorch's autograd does the same thing at scale.

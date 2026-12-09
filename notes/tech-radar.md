@@ -4,14 +4,15 @@ Confidence: 1 = heard of it · 2 = followed a tutorial · 3 = used it in my proj
 
 | Tool | Category | What I used it for | Confidence | Phase |
 |---|---|---|---|---|
-| Git / GitHub | Dev tools | Version control + backup for this project | | 0 |
+| Git / GitHub | Dev tools | Branches, commits, PRs + review, merge, `--amend`, `--force-with-lease`, `reflog` + `cherry-pick` rescue | | 0 |
 | Obsidian | Dev tools | This learning journal | | 0 |
-| Python venv | Dev tools | | | 0 |
+| Python venv | Dev tools | Project-only Python 3.13 environment (`.venv`) | | 0 |
 | NumPy | Numerical computing | | | 0 |
-| Jupyter | Dev tools | | | 0 |
-| pytest | Testing | | | 0 |
-| PyTorch | DL framework | | | 0 |
-| CUDA | GPU | | | 0 |
+| Jupyter | Dev tools | Derivatives + chain rule notebooks (0.1) | | 0 |
+| pytest | Testing | Autograd engine test suite, `pytest.approx`, break-the-code (mutation) checks | | 0 |
+| PyTorch | DL framework | Reference autograd to test my engine against (float64 tensors, `.backward()`, `.grad`) | | 0 |
+| CUDA | GPU | Installed CUDA 13.2 build of PyTorch, `torch.cuda.is_available()` on RTX 3050 | | 0 |
+| ruff | Dev tools | (suggested in PR #1 review: linter/formatter) | | 0 |
 | TensorFlow / Keras | DL framework | | | 0 |
 | pandas | Data | | | 0/1 |
 | scikit-learn | Classic ML | | | 0/1 |

@@ -23,6 +23,8 @@ Full roadmap: [notes/roadmap.md](notes/roadmap.md). **The main mission is learni
 
 ## Git
 - Private GitHub repo on Jacob's account. Commit as work gets done; **push at the end of every session**.
+- **Code goes through a branch + PR** (one per milestone); Claude reviews the PR with line comments (posted via `gh` from Jacob's account, labeled as Claude's). Notes/docs-only changes may be committed straight to `master`.
+- Before advising `--amend` or other history rewrites, check whether the commit is already pushed (`git log origin/<branch>`).
 - Never commit secrets (`.env`), datasets, or model checkpoints (see `.gitignore`).
 
 ## Environment

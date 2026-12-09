@@ -51,6 +51,9 @@ Goal: by graduation, no faded links left.
 - [[MCP]]
 - [[Evals]] · [[LLM-as-Judge]]
 
+## Engineering skills
+- [[Git Workflow]] · [[Testing with pytest]]
+
 ## Shipping
 - [[Experiment Tracking (W&B)]]
 - [[FastAPI]] · [[Docker]] · [[CI with GitHub Actions]]
