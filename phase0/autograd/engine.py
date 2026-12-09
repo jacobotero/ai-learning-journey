@@ -99,7 +99,7 @@ class Value:
         out._backward = _backward
         return out
 
-r1 = Value(3.0);  o1 = r1.relu();  o1.backward();  print(o1, r1.grad)
-r2 = Value(-2.0); o2 = r2.relu();  o2.backward();  print(o2, r2.grad)
-
-h = Value(0.5);   o3 = h.tanh();   o3.backward();  print(o3, h.grad)
+if __name__ == "__main__":
+    r1 = Value(3.0);  o1 = r1.relu();  o1.backward();  print(o1, r1.grad)
+    r2 = Value(-2.0); o2 = r2.relu();  o2.backward();  print(o2, r2.grad)
+    h = Value(0.5);   o3 = h.tanh();   o3.backward();  print(o3, h.grad)
