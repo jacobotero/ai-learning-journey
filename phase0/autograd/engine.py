@@ -48,6 +48,23 @@ class Value:
     def __rsub__(self, other):
         return other + (-self)
 
+    def __pow__(self, other):
+        assert isinstance(other, (int, float)), "only supporting int/float powers for now"
+        out = Value(self.data ** other, (self,), f'**{other}')
+
+        def _backward():
+            self.grad += (other * (self.data ** (other - 1))) * out.grad
+        out._backward = _backward
+        return out    
+
+    def __truediv__(self, other):
+        out = (self * (other ** -1))
+        return out
+
+    def __rtruediv__(self, other):
+        out = (other * (self ** -1))
+        return out
+
     def backward(self):
         topo = []
         visited = set()
@@ -64,14 +81,18 @@ class Value:
             v._backward()  
 
 
-x = Value(2.0)
-y = 3 * x + 1 - x
-print(y)
+x = Value(3.0)
+y = x ** 2
 y.backward()
-print(x.grad)
+print(y, x.grad)          # predict both
 
-z_in = Value(2.0)
-z = 10 - z_in
-print(z)
-z.backward()
-print(z_in.grad)
+p = Value(2.0)
+q = p ** 3
+q.backward()
+print(q, p.grad)          # predict both
+
+a = Value(6.0)
+b = Value(4.0)
+c = a / b
+c.backward()
+print(c, a.grad, b.grad)  # c and a.grad: predict. b.grad: should be -0.375
