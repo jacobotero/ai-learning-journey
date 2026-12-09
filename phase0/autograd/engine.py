@@ -39,6 +39,15 @@ class Value:
     def __radd__(self, other):
         return self + other
 
+    def __neg__(self):
+        return self * -1
+
+    def __sub__(self, other):
+        return self + (-other)
+
+    def __rsub__(self, other):
+        return other + (-self)
+
     def backward(self):
         topo = []
         visited = set()
@@ -56,12 +65,13 @@ class Value:
 
 
 x = Value(2.0)
-a = x * Value(3.0)
-b = a + Value(5.0)
-L = b * b
-
-L.backward()
+y = 3 * x + 1 - x
+print(y)
+y.backward()
 print(x.grad)
 
-print(3 * Value(2.0))    # should be 6.0
-print(7 + Value(2.0))    # should be 9.0
+z_in = Value(2.0)
+z = 10 - z_in
+print(z)
+z.backward()
+print(z_in.grad)
