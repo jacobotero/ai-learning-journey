@@ -31,3 +31,6 @@ notes/.obsidian/cache
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Git Bash crash logs
+*.stackdump
