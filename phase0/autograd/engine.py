@@ -1,3 +1,5 @@
+import math
+
 class Value:
     def __init__(self, data, _prev=(), _op=''):
         self.data = data
@@ -80,19 +82,24 @@ class Value:
         for v in reversed(topo):
             v._backward()  
 
+    def relu(self):
+        out = Value(max(self.data, 0), (self,), 'ReLU')
 
-x = Value(3.0)
-y = x ** 2
-y.backward()
-print(y, x.grad)          # predict both
+        def _backward():
+            self.grad += (1 if out.data > 0 else 0) * out.grad
+        out._backward = _backward
+        return out
 
-p = Value(2.0)
-q = p ** 3
-q.backward()
-print(q, p.grad)          # predict both
+    def tanh(self):
+        t = math.tanh(self.data)
+        out = Value(t, (self,), 'tanh')
 
-a = Value(6.0)
-b = Value(4.0)
-c = a / b
-c.backward()
-print(c, a.grad, b.grad)  # c and a.grad: predict. b.grad: should be -0.375
+        def _backward():
+            self.grad += (1 - (t **2)) * out.grad
+        out._backward = _backward
+        return out
+
+r1 = Value(3.0);  o1 = r1.relu();  o1.backward();  print(o1, r1.grad)
+r2 = Value(-2.0); o2 = r2.relu();  o2.backward();  print(o2, r2.grad)
+
+h = Value(0.5);   o3 = h.tanh();   o3.backward();  print(o3, h.grad)
