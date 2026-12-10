@@ -14,6 +14,9 @@ class Neuron:
         total += self.b
         return total.tanh()
 
+    def parameters(self):
+        return self.w + [self.b]
+
 
 class Layer:
     def __init__(self, nin, nout):
@@ -21,6 +24,12 @@ class Layer:
 
     def __call__(self, x):
         return [n(x) for n in self.neurons]
+
+    def parameters(self):
+        params = []
+        for n in self.neurons:
+            params += n.parameters()
+        return params
 
 
 class MLP:
@@ -33,8 +42,15 @@ class MLP:
             x = layer(x)
         return x
 
+    def parameters(self):
+        params = []
+        for layer in self.layers:
+            params += layer.parameters()
+        return params
+
 
 if __name__ == "__main__":
     mlp = MLP(3, [4, 4, 1])
     result = mlp([1.0, 2.0, 3.0])
     print(result)
+    print(len(mlp.parameters()))
