@@ -56,4 +56,4 @@ def test_training_lowers_loss():
             p.data -= 0.05 * p.grad
         losses.append(loss.data)
 
-    assert losses[-1] < losses[0]
+    assert losses[-1] < 0.1
