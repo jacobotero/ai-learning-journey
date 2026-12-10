@@ -31,6 +31,18 @@ The loss is **just another Value**, built from `*`, `+`, `tanh` and `**`. It's c
 ## Sanity check: know the range
 With tanh outputs in (−1, 1) and targets ±1, each error is at most 2, so the loss is at most 4 × 2² = **16**. My random network started around **5.2–6.5**, which is reasonable for random guessing.
 
+## Sum vs. mean: why the loss got stuck at exactly 200
+On the 100-point moons dataset, the **summed** loss went 198 → 133 → **200.000** and froze.
+- 200 = 50 points × 0 + 50 points × 4: the network outputs **the same ±1 for every point**, so half are perfect and half are completely wrong.
+- Summing 100 errors made the gradients ~25× bigger than with 4 points, so the first update **overshot**, blew every neuron's total up, and **saturated** every tanh at ±1. Slope ≈ 0, so gradients ≈ 0, so the network is stuck for good (the loss only changed in the 11th decimal).
+- **Fix: divide by the number of points → mean squared error (MSE).** The loss scale (and the right learning rate) no longer depends on dataset size. It started at 1.66 and trained smoothly.
+- A stuck network has to be **re-created**. Training it more doesn't help.
+
+## Loss vs. accuracy
+- **Loss** is for the optimizer: smooth, so it has gradients. It also measures *confidence*.
+- **Accuracy** is for me: "what fraction did it get right?" A prediction is correct if it's on the right **side of 0**: `(yp.data > 0) == (yt > 0)`.
+- On the moons, accuracy hit 99% at step 50 while the loss kept falling until step 99: same answers, more confident.
+
 ## Mistakes / surprises
 - The loss changed every time I ran the cell because `mlp = MLP(...)` was in the **same cell**, which built a new random network each run. Fix: create the model in its own cell and run it once. Added `random.seed(42)` for reproducibility.
 - Needed `mlp(x)[0]`: my `Layer` returns a list even for 1 neuron, so `[0]` pulls the single Value out.

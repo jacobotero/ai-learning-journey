@@ -15,7 +15,7 @@ Goal: by graduation, no faded links left.
 - [[Gradient Descent]] · [[Learning Rate]] · [[Training Loop]]
 - [[Backpropagation]]
 - [[Autograd]] · [[Computation Graph]]
-- [[Neural Network (MLP)]] · [[Activation Functions]]
+- [[Neural Network (MLP)]] · [[Activation Functions]] · [[Decision Boundary]]
 - [[Overfitting and Validation Data]]
 
 ## Frameworks

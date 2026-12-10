@@ -1,6 +1,6 @@
 # Git Workflow
 
-**Phase 0.0-0.2** · Related: [[Testing with pytest]] · PRs: #1 (autograd engine), #2 (test coverage rescue)
+**Phase 0.0-0.3** · Related: [[Testing with pytest]] · PRs: #1 (autograd engine), #2 (test coverage rescue), #3 (neural network library)
 
 ## The one-sentence version
 Do each piece of work on a **branch**, commit in small working steps, push it, open a **pull request**, get it reviewed, then **merge** into `master`, so `master` always works.
@@ -41,6 +41,18 @@ git branch -d autograd-engine          # 8. delete finished branch
 ## Lessons I learned the hard way
 1. **Amending a pushed commit** made my laptop and GitHub disagree, so the push was rejected. (Claude wrongly said it wasn't pushed; check with `git status` / `git log origin/<branch>` before amending.)
 2. **Merged PR #1 before pushing my last commit.** GitHub merges only what's been pushed. Then the local branch was deleted, so the commit was "lost." Rescued with reflog + cherry-pick into PR #2. **Before merging: check the PR page shows your latest commit.**
+
+3. **Ran `git add notes` from the wrong folder** (`phase0/autograd`). Paths are relative to where you are, so the add failed, the commit had nothing to commit, and only the push ran (pasted commands keep going after a failure). **Check your prompt / `pwd` before git commands; read each command's output.**
+
+## Useful commands from 0.3 (PR #3)
+| Command | What it does |
+|---|---|
+| `git diff <file>` | Show exactly what changed in a file. **Always check before committing or discarding a surprise change** |
+| `git restore <file>` | Throw away uncommitted changes to a file (used for VS Code's notebook metadata noise: `"display_name"` changed, nothing real) |
+| `git branch -d <branch>` | Delete a local branch, **safely** (refuses if unmerged). `-D` forces it, so avoid it |
+| `cd "C:\path with spaces"` | Quotes are needed when a path has spaces |
+
+Deleting a branch on GitHub after merging removes only the **remote** copy; the local one stays until `git branch -d`.
 
 ## Other
 - `.gitattributes` with `* text=auto eol=lf` fixes Windows CRLF line-ending warnings
