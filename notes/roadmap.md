@@ -18,6 +18,8 @@
 - [x] **0.1 Math refresh:** derivatives, chain rule (vectors + dot products moved to 0.3, where neurons need them)
 - [x] **0.2 Autograd engine:** scalar `Value` class (+, *, pow, tanh/relu) with `backward()`. Tests: gradients match finite differences and PyTorch
 - [ ] **0.3 Tiny NN library:** (starts with vectors + dot products) Neuron → Layer → MLP on my engine. Train on a 2D toy dataset, plot the decision boundary
+  - Done: dot products ✓ · Neuron/Layer/MLP + `parameters()` ✓ · loss + training loop (6.46 → 0.012) ✓
+  - Left: 2D dataset + decision boundary · tests · PR
 - [ ] **0.4 Real tools:** NumPy version, then PyTorch. MNIST classifier on GPU ≥ 97% test accuracy
 - [ ] **Side quests:** MNIST in TensorFlow/Keras · a CNN · one pandas + scikit-learn exercise
 

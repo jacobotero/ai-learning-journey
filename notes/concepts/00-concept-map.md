@@ -12,7 +12,7 @@ Goal: by graduation, no faded links left.
 - [[Vectors and Dot Products]] → [[Matrix Multiplication]]
 - [[Model Parameters (Weights)]]
 - [[Loss Function]]
-- [[Gradient Descent]] · [[Learning Rate]]
+- [[Gradient Descent]] · [[Learning Rate]] · [[Training Loop]]
 - [[Backpropagation]]
 - [[Autograd]] · [[Computation Graph]]
 - [[Neural Network (MLP)]] · [[Activation Functions]]
