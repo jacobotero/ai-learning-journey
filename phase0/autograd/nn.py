@@ -15,8 +15,16 @@ class Neuron:
         return total.tanh()
 
 
+class Layer:
+    def __init__(self, nin, nout):
+        self.neurons = [Neuron(nin) for i in range(nout)]
+
+    def __call__(self, x):
+        return [n(x) for n in self.neurons]
+
+
 if __name__ == "__main__":
-    n = Neuron(3)
-    result = n([1.0, 2.0, 3.0])
+    layer = Layer(3, 4)
+    result = layer([1.0, 2.0, 3.0])
     print(result)
         
