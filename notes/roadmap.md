@@ -21,7 +21,8 @@
   - Dot products · Neuron/Layer/MLP + `parameters()` · training loop · two moons at **99%** with a curved decision boundary · 10 tests passing · PR #3 merged
 - [x] **0.4 Real tools:** NumPy version, then PyTorch. MNIST classifier on GPU ≥ 97% test accuracy
   - NumPy vectorized layers (~825–920× faster than my engine) · PyTorch moons (raw tensors → `nn.Sequential` + `optim`) · **MNIST MLP 97.38–97.56%** · PR #4 merged
-- [ ] **Side quests:** MNIST in TensorFlow/Keras · a CNN · one pandas + scikit-learn exercise
+- [ ] **Side quests:** a CNN (as a `.py` training script) · one pandas + scikit-learn exercise · ~~MNIST in TensorFlow/Keras~~ (skipped: PyTorch is the main framework)
+- [ ] **Phase 0 wrap-up:** repo README, decide public vs. private
 
 Companion: Karpathy's *Neural Networks: Zero to Hero*. Rule: watch, close the video, rebuild from memory.
 
