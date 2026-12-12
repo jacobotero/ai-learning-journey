@@ -20,6 +20,8 @@
 - [x] **0.3 Tiny NN library:** (starts with vectors + dot products) Neuron → Layer → MLP on my engine. Train on a 2D toy dataset, plot the decision boundary
   - Dot products · Neuron/Layer/MLP + `parameters()` · training loop · two moons at **99%** with a curved decision boundary · 10 tests passing · PR #3 merged
 - [ ] **0.4 Real tools:** NumPy version, then PyTorch. MNIST classifier on GPU ≥ 97% test accuracy
+  - Done: NumPy vectorized layers (~920× faster than my engine) · PyTorch moons (raw tensors → `nn.Sequential` + `optim`) · **MNIST MLP 97.38%** ✓
+  - Left: PR #4 → review → merge
 - [ ] **Side quests:** MNIST in TensorFlow/Keras · a CNN · one pandas + scikit-learn exercise
 
 Companion: Karpathy's *Neural Networks: Zero to Hero*. Rule: watch, close the video, rebuild from memory.
