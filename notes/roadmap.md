@@ -19,15 +19,14 @@
 - [x] **0.2 Autograd engine:** scalar `Value` class (+, *, pow, tanh/relu) with `backward()`. Tests: gradients match finite differences and PyTorch
 - [x] **0.3 Tiny NN library:** (starts with vectors + dot products) Neuron → Layer → MLP on my engine. Train on a 2D toy dataset, plot the decision boundary
   - Dot products · Neuron/Layer/MLP + `parameters()` · training loop · two moons at **99%** with a curved decision boundary · 10 tests passing · PR #3 merged
-- [ ] **0.4 Real tools:** NumPy version, then PyTorch. MNIST classifier on GPU ≥ 97% test accuracy
-  - Done: NumPy vectorized layers (~920× faster than my engine) · PyTorch moons (raw tensors → `nn.Sequential` + `optim`) · **MNIST MLP 97.38%** ✓
-  - Left: PR #4 → review → merge
+- [x] **0.4 Real tools:** NumPy version, then PyTorch. MNIST classifier on GPU ≥ 97% test accuracy
+  - NumPy vectorized layers (~825–920× faster than my engine) · PyTorch moons (raw tensors → `nn.Sequential` + `optim`) · **MNIST MLP 97.38–97.56%** · PR #4 merged
 - [ ] **Side quests:** MNIST in TensorFlow/Keras · a CNN · one pandas + scikit-learn exercise
 
 Companion: Karpathy's *Neural Networks: Zero to Hero*. Rule: watch, close the video, rebuild from memory.
 
 ## Git & GitHub skills (learned along the way, starting Phase 0.2)
-- [x] Branch per milestone → open a **pull request** → Claude reviews it (like a real code review) → merge (PRs #1 and #2, 0.2; PR #3, 0.3)
+- [x] Branch per milestone → open a **pull request** → Claude reviews it (like a real code review) → merge (PRs #1 and #2, 0.2; PR #3, 0.3; PR #4, 0.4)
 - [ ] **Issues** for milestones and bugs; a **Projects** board to track the roadmap
 - [ ] **GitHub Actions:** run pytest automatically on every push (from Phase 0.2, not just Phase 2)
 - [ ] Merge conflicts, rebasing, undoing mistakes (`revert`, `reset`, `reflog`). Partly done in 0.2: `--amend`, `--force-with-lease`, `reflog` + `cherry-pick` rescue
