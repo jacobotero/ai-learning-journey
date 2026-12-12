@@ -1,3 +1,4 @@
+import os
 import torch
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
@@ -60,4 +61,5 @@ with torch.no_grad():
         correct += (preds == labels).sum().item()
 print("Test accuracy:", correct / len(test_data))
 print(sum(p.numel() for p in model.parameters()))
+os.makedirs("checkpoints", exist_ok=True)
 torch.save(model.state_dict(), "checkpoints/mnist_cnn.pt")
