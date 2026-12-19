@@ -17,7 +17,8 @@ Goal: by graduation, no faded links left.
 - [[Backpropagation]]
 - [[Autograd]] · [[Computation Graph]]
 - [[Neural Network (MLP)]] · [[Activation Functions]] · [[Decision Boundary]]
-- [[Overfitting and Validation Data]]
+- [[Overfitting and Validation Data]] · [[Data Leakage]]
+- [[Classic ML with scikit-learn]]
 
 ## Frameworks
 - [[Tensors]]
