@@ -39,7 +39,7 @@ Companion: Karpathy's *Neural Networks: Zero to Hero*. Rule: watch, close the vi
 ## Phase 1: Mini language model
 Every layer hand-written in PyTorch. No `nn.Transformer` / `nn.MultiheadAttention`.
 - [x] **1.1** Character-level bigram model + sampling
-- [ ] **1.2** MLP language model with embeddings, train/val split
+- [x] **1.2** MLP language model with embeddings, train/val split
 - [ ] **1.3** BPE tokenizer from scratch (round-trip + unicode tests)
 - [ ] **1.4** Transformer: self-attention → multi-head → blocks (residuals, layernorm). Read *Attention Is All You Need*
 - [ ] **1.5** Train a ~10-20M param GPT on TinyStories on the 3050 (mixed precision, gradient accumulation), tracked in Weights & Biases

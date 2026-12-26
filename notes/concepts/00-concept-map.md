@@ -30,7 +30,7 @@ Goal: by graduation, no faded links left.
 ## Phase 1: Inside an LLM
 - [[Language Modeling (Next-Token Prediction)]]
 - [[Tokenization and BPE]]
-- [[Embeddings]]
+- [[Embeddings]] → [[MLP Language Model]] · [[Weight Initialization]]
 - [[Self-Attention (Q, K, V)]] → [[Multi-Head Attention]]
 - [[Residual Connections]] · [[LayerNorm]]
 - [[Transformer]]
