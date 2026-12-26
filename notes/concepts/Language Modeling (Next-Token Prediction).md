@@ -48,7 +48,7 @@ This is exactly **cross-entropy**. Lower = better.
 | Uniform guessing, −log(1/27) | 3.30 |
 | Neural bigram, step 0 (random `W`) | 3.76 (worse than guessing: confidently wrong) |
 | Neural bigram, after 200 steps (lr 50) | **2.463** |
-| Counting, smoothed | **2.4546** |
+| Counting, smoothed | **2.4544** |
 | Counting, unsmoothed | 2.4541 (the best any bigram can do on this data) |
 
 The network got within 0.01 of counting and was still creeping down. It can approach 2.454 but never beat it, because counting already *is* the optimum.
@@ -56,7 +56,7 @@ The network got within 0.01 of counting and was still creeping down. It can appr
 ## Smoothing: never say "impossible"
 `andrejq`: the pair **j→q never appears** in the data, so P = 0 → log(0) = −∞ → **loss = infinity**. One unseen pair breaks everything.
 Fix: **add-one (Laplace) smoothing**: `P = (N + 1).float()` before normalizing. Every pair gets a tiny chance.
-- Costs a little on the training data (2.4541 → 2.4546), but the model no longer calls new names "impossible".
+- Costs a little on the training data (2.4541 → 2.4544), but the model no longer calls new names "impossible".
 - This is my first taste of **regularization in an LM**: give up a bit of training fit to generalize better. (The neural version has an equivalent: penalize big `W` values, pulling the probabilities toward uniform.)
 
 ## What a bigram can't do
